@@ -4,6 +4,8 @@
     <TargetFramework Condition="'$(TargetFramework)$(TargetFrameworks)'==''">net10.0</TargetFramework>
     <RollForward Condition="'$(RollForward)'==''">Major</RollForward>
     <InvariantGlobalization Condition="'$(InvariantGlobalization)'==''">true</InvariantGlobalization>
+    <!-- CA2007: a tool has no context to go back to. -->
+    <DASDK_RulesSkip>$(DASDK_RulesSkip);CA2007</DASDK_RulesSkip>
     <PackageTags>$(PackageTags);dotnet-tool</PackageTags>
   </PropertyGroup>
 </Project>

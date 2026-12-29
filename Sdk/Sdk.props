@@ -31,6 +31,18 @@
   </PropertyGroup>
 
 
+  <!-- Rules for the code. Chosen by measuring every rule of six analyzers on six DragoAnt repositories (29 December 2026): these find
+       defects; names, layout and taste stay out. A list of a team or a repository adds with $(DASDK_RulesError);… and Skip wins. -->
+  <PropertyGroup>
+    <DASDK_Analyzers>$(DASDK_Analyzers);Meziantou;Threading</DASDK_Analyzers>
+    <!-- CA1305, CA1310, MA0011: text that depends on the culture of the machine; a generator wrote 10,01 for 10.01.
+         CA2208: an argument exception that names the wrong argument. VSTHRD002: waiting for a task, which can block for ever. -->
+    <DASDK_RulesError>$(DASDK_RulesError);CA1305;CA1310;MA0011;CA2208;VSTHRD002</DASDK_RulesError>
+    <!-- CA2007: a library that goes back to the caller's context. VSTHRD103: a call that blocks inside an async method.
+         MA0009: a regular expression without a time limit. CA1508: a condition that is always the same. -->
+    <DASDK_RulesWarn>$(DASDK_RulesWarn);CA2007;VSTHRD103;MA0009;CA1508</DASDK_RulesWarn>
+  </PropertyGroup>
+
   <!-- The one place that says which version of the public SDK every DragoAnt repository builds with. Sdk.targets has the same. -->
   <Import Project="Sdk.props" Sdk="DragoAnt.Build.Sdk" Version="11.2.0" />
 
