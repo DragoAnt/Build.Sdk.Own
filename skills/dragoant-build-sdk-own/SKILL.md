@@ -44,7 +44,7 @@ Do not write the owner, license, icon, copyright, `Nullable`, `ImplicitUsings`, 
 | `generators` | Extensions.DependencyInjection, Extensions.T4, Roslyn | the Roslyn module, tag `roslyn`, no CA1062, CA1711, NU5128 |
 | `data` | Extensions.EntityFrameworkCore, Shared | no EF1001; `*.SqlServer.Tests` run only with `-p:RunSqlServerTests=true` |
 | `observability` | Observer, Extensions.System.Text.Json, SerilogSinksInMemory | tag `observability` |
-| `tools` | MonoRepo, the tool in MSBuildKit | `net10.0` that rolls forward, tag `dotnet-tool` |
+| `tools` | MonoRepo, the tool in Build.Sdk | `net10.0` that rolls forward, tag `dotnet-tool` |
 
 `DAOWN001`: the name is no team. The message lists them; without the line a repository gets what everyone gets.
 

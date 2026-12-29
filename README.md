@@ -1,8 +1,8 @@
 # DragoAnt.Build.Sdk.Own
 
-The MSBuild SDK that the DragoAnt repositories build with. It is also the working example of a company's own SDK on top of [DragoAnt.Build.Sdk](https://github.com/DragoAnt/MSBuildKit): about a hundred lines that set a name, a license, an icon and a few rules, and then import the public one.
+The MSBuild SDK that the DragoAnt repositories build with. It is also the working example of a company's own SDK on top of [DragoAnt.Build.Sdk](https://github.com/DragoAnt/Build.Sdk): about a hundred lines that set a name, a license, an icon and a few rules, and then import the public one.
 
-**It is not for your repositories.** It puts DragoAnt's name on what it builds. Take [DragoAnt.Build.Sdk](https://www.nuget.org/packages/DragoAnt.Build.Sdk), or [make one like this](https://github.com/DragoAnt/MSBuildKit/blob/main/docs/how-tos/company-sdk.md).
+**It is not for your repositories.** It puts DragoAnt's name on what it builds. Take [DragoAnt.Build.Sdk](https://www.nuget.org/packages/DragoAnt.Build.Sdk), or [make one like this](https://github.com/DragoAnt/Build.Sdk/blob/main/docs/how-tos/company-sdk.md).
 
 ## What to copy from it
 
