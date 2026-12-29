@@ -13,6 +13,11 @@ The MSBuild SDK that the DragoAnt repositories build with. It is also the workin
 | `Sdk/teams/` | one file for each group of repositories that share something |
 | `Directory.Build.props` | the SDK builds itself with the files beside it |
 | `skills/` | an agent skill for what is different from the public SDK |
+| `tests/` | small repositories that build with these files: a value, a team, a rule that must stop the build |
+
+## Questions and criticism
+
+Something is unclear, or you would do it another way? [Open an issue](https://github.com/DragoAnt/Build.SdkOwn/issues). Honest criticism is welcome.
 
 ## License
 
