@@ -1,0 +1,37 @@
+<Project>
+
+  <!-- A repository says its team above the import: <DA_Team>generators</DA_Team>. One file per team, and it wins over the lines below. -->
+  <Import Project="$(MSBuildThisFileDirectory)teams/$(DA_Team.ToLowerInvariant()).props" Condition="'$(DA_Team)'!='' AND Exists('$(MSBuildThisFileDirectory)teams/$(DA_Team.ToLowerInvariant()).props')" />
+
+
+  <!-- Who owns the packages. What a repository sets above the Sdk.props import wins over every line with a condition. -->
+  <PropertyGroup>
+    <ManufacturerName Condition="'$(ManufacturerName)'==''">DragoAnt</ManufacturerName>
+    <PackageLicenseExpression Condition="'$(PackageLicenseExpression)'=='' AND '$(PackageLicenseFile)'==''">MIT</PackageLicenseExpression>
+    <PackageIconPath Condition="'$(PackageIconPath)'==''">$(MSBuildThisFileDirectory)res/icon.png</PackageIconPath>
+    <DASDK_PrereleasePackagePrefix Condition="'$(DASDK_PrereleasePackagePrefix)'==''">DragoAnt.</DASDK_PrereleasePackagePrefix>
+    <DASDK_IsStableBranchRegex Condition="'$(DASDK_IsStableBranchRegex)'==''">^(main|release/.+)$</DASDK_IsStableBranchRegex>
+  </PropertyGroup>
+
+  <!-- In the package, and off until a repository or a team switches them on. -->
+  <PropertyGroup>
+    <DASDK_Module_Roslyn Condition="'$(DASDK_Module_Roslyn)'==''">false</DASDK_Module_Roslyn>
+    <DASDK_Module_EF Condition="'$(DASDK_Module_EF)'==''">false</DASDK_Module_EF>
+    <DASDK_Module_Parity Condition="'$(DASDK_Module_Parity)'==''">false</DASDK_Module_Parity>
+  </PropertyGroup>
+
+  <!-- How the code is built. Libraries are the norm; test and sample projects opt out. -->
+  <PropertyGroup>
+    <IsPackable Condition="'$(IsPackable)'==''">True</IsPackable>
+    <TreatWarningsAsErrors Condition="'$(TreatWarningsAsErrors)'==''">True</TreatWarningsAsErrors>
+    <!-- CS1591: public members without documentation, see EnforcePublicApiDocs. xUnit1051: CancellationToken overloads in tests. -->
+    <NoWarn>$(NoWarn);CS1591;xUnit1051</NoWarn>
+    <!-- A vulnerability published overnight is a warning, so that it can be planned. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+
+
+  <!-- The one place that says which version of the public SDK every DragoAnt repository builds with. Sdk.targets has the same. -->
+  <Import Project="Sdk.props" Sdk="DragoAnt.Build.Sdk" Version="11.2.0" />
+
+</Project>

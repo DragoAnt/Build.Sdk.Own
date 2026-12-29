@@ -1,0 +1,7 @@
+<Project>
+  <!-- *.SqlServer.Tests need a SQL Server; they build everywhere and run with -p:RunSqlServerTests=true. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.SqlServer.Tests')) AND '$(RunSqlServerTests)'!='true'">
+    <IsTestProject>false</IsTestProject>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+  </PropertyGroup>
+</Project>

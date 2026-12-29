@@ -1,0 +1,6 @@
+<Project>
+  <!-- Masking and logging: Observer, Extensions.System.Text.Json, SerilogSinksInMemory. -->
+  <PropertyGroup>
+    <PackageTags>$(PackageTags);observability</PackageTags>
+  </PropertyGroup>
+</Project>

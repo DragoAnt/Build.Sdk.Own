@@ -1,0 +1,9 @@
+<Project>
+  <!-- .NET tools: da-monorepo, da-sdk. Each runs on any .NET from its own framework on. -->
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)$(TargetFrameworks)'==''">net10.0</TargetFramework>
+    <RollForward Condition="'$(RollForward)'==''">Major</RollForward>
+    <InvariantGlobalization Condition="'$(InvariantGlobalization)'==''">true</InvariantGlobalization>
+    <PackageTags>$(PackageTags);dotnet-tool</PackageTags>
+  </PropertyGroup>
+</Project>

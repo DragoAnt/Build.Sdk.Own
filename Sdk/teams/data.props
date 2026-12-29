@@ -1,0 +1,7 @@
+<Project>
+  <!-- Libraries on EF Core and ASP.NET Core: Extensions.EntityFrameworkCore, Shared. -->
+  <PropertyGroup>
+    <!-- EF1001: these libraries extend EF Core and use its internal API on purpose. -->
+    <NoWarn>$(NoWarn);EF1001</NoWarn>
+  </PropertyGroup>
+</Project>

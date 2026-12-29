@@ -1,0 +1,28 @@
+<Project>
+
+  <Import Project="Sdk.targets" Sdk="DragoAnt.Build.Sdk" Version="11.2.0" />
+
+
+  <!-- EnforcePublicApiDocs=true: a library fails on a public member without a documentation comment. -->
+  <PropertyGroup Condition="'$(EnforcePublicApiDocs)'=='true'">
+    <NoWarn>$([System.String]::Copy('$(NoWarn)').Replace('CS1591',''))</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- A generator or a build tool: nobody who uses the library needs it. -->
+  <ItemGroup>
+    <PackageReference Update="IgnoresAccessChecksToGenerator;Microsoft.EntityFrameworkCore.Design;Microsoft.EntityFrameworkCore.Tools"
+                      PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+  </ItemGroup>
+
+
+  <Import Project="$(MSBuildThisFileDirectory)teams/$(DA_Team.ToLowerInvariant()).targets" Condition="'$(DA_Team)'!='' AND Exists('$(MSBuildThisFileDirectory)teams/$(DA_Team.ToLowerInvariant()).targets')" />
+
+  <Target Name="_DA_CheckTeam" BeforeTargets="CoreCompile;CollectPackageReferences" Condition="'$(DA_Team)'!='' AND !Exists('$(MSBuildThisFileDirectory)teams/$(DA_Team.ToLowerInvariant()).props')">
+    <ItemGroup>
+      <_DA_Team Include="$(MSBuildThisFileDirectory)teams/*.props" />
+    </ItemGroup>
+    <Error Code="DAOWN001" File="$(MSBuildProjectFullPath)" Text="DA_Team='$(DA_Team)' is no team of DragoAnt.Build.Sdk.Own. Fix: Name one of these in Directory.Build.props, above the import: @(_DA_Team->'%(Filename)', ', '). Or: Delete the line; a repository without a team gets what everyone gets. This error cannot be silenced." />
+  </Target>
+
+</Project>

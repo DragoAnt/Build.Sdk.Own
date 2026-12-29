@@ -1,0 +1,9 @@
+<Project>
+  <!-- Source generators and analyzers: Extensions.DependencyInjection, Extensions.T4, Roslyn. -->
+  <PropertyGroup>
+    <DASDK_Module_Roslyn Condition="'$(DASDK_Module_Roslyn)'==''">true</DASDK_Module_Roslyn>
+    <PackageTags>$(PackageTags);roslyn</PackageTags>
+    <!-- CA1062, CA1711: arguments and names that the compiler gives a generator. NU5128: a package without lib/. -->
+    <NoWarn>$(NoWarn);CA1062;CA1711;NU5128</NoWarn>
+  </PropertyGroup>
+</Project>
