@@ -17,7 +17,7 @@ The MSBuild SDK that the DragoAnt repositories build with. It is also the workin
 
 ## Questions and criticism
 
-Something is unclear, or you would do it another way? [Open an issue](https://github.com/DragoAnt/Build.SdkOwn/issues). Honest criticism is welcome.
+Something is unclear, or you would do it another way? [Open an issue](https://github.com/DragoAnt/Build.Sdk.Own/issues). Honest criticism is welcome.
 
 ## License
 
