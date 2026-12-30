@@ -9,10 +9,12 @@ internal sealed class Repository : IDisposable
 {
     public static readonly string Root = FindRoot();
 
+    private readonly string _project;
     private readonly string _folder = Directory.CreateTempSubdirectory("da-own-").FullName;
 
-    public Repository(string aboveTheImport = "", string code = "namespace Shop;\n\npublic sealed class Cart;\n")
+    public Repository(string aboveTheImport = "", string code = "namespace Shop;\n\npublic sealed class Cart;\n", string project = "Shop")
     {
+        _project = project;
         Write("Directory.Build.props", $"""
             <Project>
               <PropertyGroup>{aboveTheImport}</PropertyGroup>
@@ -20,17 +22,17 @@ internal sealed class Repository : IDisposable
             </Project>
             """);
         Write("Directory.Build.targets", $"""<Project><Import Project="{Root}/Sdk/Sdk.targets" /></Project>""");
-        Write("Shop/Shop.csproj", """
+        Write($"{project}/{project}.csproj", """
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup><TargetFramework Condition="'$(TargetFramework)'==''">net10.0</TargetFramework></PropertyGroup>
             </Project>
             """);
-        Write("Shop/Cart.cs", code);
+        Write($"{project}/Cart.cs", code);
     }
 
-    public string Get(string property) => Run($"msbuild Shop -getProperty:{property}").Output.Trim();
+    public string Get(string property) => Run($"msbuild {_project} -getProperty:{property}").Output.Trim();
 
-    public (int ExitCode, string Output) Build() => Run("build Shop -v:quiet -tl:off");
+    public (int ExitCode, string Output) Build() => Run($"build {_project} -v:quiet -tl:off");
 
     public static (int ExitCode, string Output) Dotnet(string folder, string arguments)
     {
