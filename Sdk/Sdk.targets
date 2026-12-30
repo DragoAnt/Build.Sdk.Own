@@ -1,5 +1,10 @@
 <Project>
 
+  <!-- In tests, xUnit wants the context that CA2007 gives away (xUnit1030), and nobody attacks a regular expression (MA0009). -->
+  <PropertyGroup Condition="'$(IsTestsProject)'=='True' OR '$(IsTestsLibProject)'=='True'">
+    <DASDK_RulesSkip>$(DASDK_RulesSkip);CA2007;MA0009</DASDK_RulesSkip>
+  </PropertyGroup>
+
   <Import Project="Sdk.targets" Sdk="DragoAnt.Build.Sdk" Version="11.2.0" />
 
 

@@ -82,6 +82,19 @@ public sealed class SdkTests
         Assert.Contains("error CA1305", output, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("Shop", false)]
+    [InlineData("Shop.Tests", true)]
+    public void Tests_are_free_of_the_rules_that_are_about_libraries(string project, bool skipped)
+    {
+        using var repository = new Repository(project: project);
+
+        var rules = repository.Get("DASDK_RulesSkip").Split(';');
+
+        Assert.Equal(skipped, rules.Contains("CA2007"));
+        Assert.Equal(skipped, rules.Contains("MA0009"));
+    }
+
     [Fact]
     public void Public_members_need_documentation_only_where_a_repository_asks_for_it()
     {
